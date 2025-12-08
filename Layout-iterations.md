@@ -1,5 +1,7 @@
 Here's what Pergamon does in the individual layout iterations, for future reference.
 
+The key insight is that state changes in iteration $t$ only become available to `get` operations in iteration $t+1$.
+
 1. Reference keys are collected in `reference-collection`. Refsection IDs are generated and stored in `refsection-id`. Citation formatters for each refsection are stored in `current-citation-formatter`.
 
    Bibliographies are empty (`reference-collection.get` returns empty dictionaries). Citations are typeset as "CITATION" (`current-citation-formatter` still has default value).
