@@ -22,7 +22,7 @@ The key insight is that state changes in iteration $t$ only become available to 
 
 ### References after print-bibliography
 
-Refsections with `auto` IDs are a tricky case when papers are cited for the first time after the call to print-bibliography. This because accessing the auto-generated refsection ID requires another `get` call in the `refsection` function, which only happens in iteration 2.
+Refsections with `auto` IDs are a tricky case when papers are cited for the first time after the call to print-bibliography (cf. [#139](https://github.com/alexanderkoller/pergamon/issues/139)). This because accessing the auto-generated refsection ID requires another `get` call in the `refsection` function, which only happens in iteration 2.
 
 In this case, the labels for the refsection ends only become defined in layout iteration 2. The bibliography contains the right entries in iteration 3. Numeric labels with `resume-after: auto` in the bibliography become correct in iteration 4. Citations to these references become correct in interation 5.
 
