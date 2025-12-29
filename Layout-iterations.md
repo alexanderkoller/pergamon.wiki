@@ -16,22 +16,15 @@ The key insight is that state changes in iteration $t$ only become available to 
 
    If the user uses `resume-after: auto`, the references now have the correct numbers (in the numeric citation style), but the `cite` calls still use the old numbers from iteration 2.
 
-
 4. Citations into bibliographies with `resume-after: auto` are now correct.
+
+Note: The expansion and contraction of rendered citations can push references across page breaks. This will change the location of the associated label, requiring a fourth layout iteration.
+
 
 
 ### References after print-bibliography
 
-Refsections with `auto` IDs are a tricky case when papers are cited for the first time after the call to print-bibliography (cf. [#139](https://github.com/alexanderkoller/pergamon/issues/139)). This because accessing the auto-generated refsection ID requires another `get` call in the `refsection` function, which only happens in iteration 2.
+In an early version of work on [#139](https://github.com/alexanderkoller/pergamon/issues/139), refsections with `auto` identifiers in which a citation occurred for the first time after the bibliography triggered another layout iteration as well. This was cumulative with the resume-after iteration, bringing the total up to five.
 
-In this case, the labels for the refsection ends only become defined in layout iteration 2. The bibliography contains the right entries in iteration 3. Numeric labels with `resume-after: auto` in the bibliography become correct in iteration 4. Citations to these references become correct in interation 5.
+This scenario now longer requires another layout iteration. The key was to replace explicit refsection identifiers with a calculation based on the `reference-collection`, an idea proposed in [this forum thread](https://forum.typst.app/t/how-do-i-create-unique-identifiers-and-access-them-immediately) by bluss and SillyFreak. The shape of the new state management method is [sketched here](https://github.com/alexanderkoller/pergamon/blob/main/internal/new-state-management.typ).
 
-Thus, the general rule is:
-
-- The simplest case terminates after three layout iterations.
-
-- `resume-after: auto` adds one iteration.
-
-- Citing papers after the bibliography in `auto` refsections adds one iteration.
-
-The increase for resume-after and late citations are cumulative.
